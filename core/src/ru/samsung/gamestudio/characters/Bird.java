@@ -1,4 +1,4 @@
-package ru.samsung.gamestudio;
+package ru.samsung.gamestudio.characters;
 
 import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 
@@ -54,11 +54,11 @@ public class Bird {
                 new Texture("birdTiles/bird1.png")
         };
     }
-    void onClick() {
+    public void onClick() {
         jump = true;
         jumpHeight = maxHeightOfJump + y;
     }
-    void fly() {
+    public void fly() {
         if (y >= jumpHeight) {
             jump = false;
         }

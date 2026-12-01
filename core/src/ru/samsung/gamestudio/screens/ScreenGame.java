@@ -1,12 +1,17 @@
-package ru.samsung.gamestudio;
+package ru.samsung.gamestudio.screens;
 
 import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 import static ru.samsung.gamestudio.MyGdxGame.SCR_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.ScreenUtils;
+
+import ru.samsung.gamestudio.MyGdxGame;
+import ru.samsung.gamestudio.components.MovingBackground;
+import ru.samsung.gamestudio.components.PointCounter;
+import ru.samsung.gamestudio.characters.Bird;
+import ru.samsung.gamestudio.characters.Tube;
 
 public class ScreenGame implements Screen {
 
@@ -21,11 +26,11 @@ public class ScreenGame implements Screen {
     int gamePoints = 0;
     Bird bird;
 
-    ScreenGame(MyGdxGame myGdxGame) {
+    public ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
         bird = new Bird(10, SCR_HEIGHT / 2, 10, 200, 150);
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
-        background = new MovingBackground();
+        background = new MovingBackground("background/game_bg.png");
         initTubes();
     }
 
@@ -37,7 +42,6 @@ public class ScreenGame implements Screen {
 
     @Override
     public void render(float delta) {
-
         if (Gdx.input.justTouched()) {
             bird.onClick();
         }
@@ -57,6 +61,9 @@ public class ScreenGame implements Screen {
                 tube.setPointReceived();
                 System.out.println(gamePoints);
             }
+        }
+        if (isGameOver) {
+            myGdxGame.setScreen(myGdxGame.screenRestart);
         }
 
         ScreenUtils.clear(1, 0, 0, 1);
