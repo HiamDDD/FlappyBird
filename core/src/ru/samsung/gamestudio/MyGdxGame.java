@@ -18,7 +18,7 @@ public class MyGdxGame extends Game {
 	public SpriteBatch batch;
 	Texture birdTexture;
 
-    ScreenGame screenGame;
+    public ScreenGame screenGame;
 
 	public ScreenRestart screenRestart;
 

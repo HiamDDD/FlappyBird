@@ -40,6 +40,10 @@ public class Bird {
 
         return true;
     }
+
+    public void setY(int ab){
+        y = ab;
+    }
     public  Bird(int x, int y, int speed, int width, int height) {
         this.x = x;
         this.y = y;
