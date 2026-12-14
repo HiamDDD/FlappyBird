@@ -63,13 +63,22 @@ public class Tube {
         isPointReceived = true;
     }
 
+    int speedY = 2;
     public void move() {
         x -= speed;
+        gapY += speedY;
+        if (gapY > SCR_HEIGHT - padding - gapHeight / 2 || gapY < padding + gapHeight / 2) {
+            speedY = -speedY;
+        }
+
         if (x < -width) {
             isPointReceived = false;
             x = SCR_WIDTH + distanceBetweenTubes;
+            gapHeight = 250 + random.nextInt(150);
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
+            if (speed < 16) {
+                speed += 0.5f;
+            }
         }
     }
-
 }

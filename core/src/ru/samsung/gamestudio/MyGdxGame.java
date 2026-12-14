@@ -6,9 +6,12 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import ru.samsung.gamestudio.screens.ScreenGame;
+import ru.samsung.gamestudio.screens.ScreenMenu;
 import ru.samsung.gamestudio.screens.ScreenRestart;
 
 public class MyGdxGame extends Game {
+
+	public ScreenMenu screenMen;
 
 	public static final int SCR_WIDTH = 1280;
 	public static final int SCR_HEIGHT = 720;
@@ -21,6 +24,7 @@ public class MyGdxGame extends Game {
     public ScreenGame screenGame;
 
 	public ScreenRestart screenRestart;
+	public ScreenMenu screenMenu;
 
 	@Override
 	public void create () {
@@ -28,9 +32,10 @@ public class MyGdxGame extends Game {
 		camera = new OrthographicCamera();
 		camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
 
+		screenMenu = new ScreenMenu(this);
 		screenGame = new ScreenGame(this);
 		screenRestart = new ScreenRestart(this);
-		setScreen(screenGame);
+		setScreen(screenMenu);
 
 	}
 
