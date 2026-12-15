@@ -76,9 +76,10 @@ public class Tube {
             x = SCR_WIDTH + distanceBetweenTubes;
             gapHeight = 250 + random.nextInt(150);
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
-            if (speed < 16) {
-                speed += 0.5f;
-            }
         }
+    }
+
+    public void speedUp(){
+        speed += 2;
     }
 }

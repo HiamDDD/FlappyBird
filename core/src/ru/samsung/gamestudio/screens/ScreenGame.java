@@ -56,6 +56,9 @@ public class ScreenGame implements Screen {
             System.out.println("not in field");
             isGameOver = true;
         }
+
+        boolean isPointReceived = false;
+
         for (Tube tube : tubes) {
             tube.move();
             if (tube.isHit(bird)) {
@@ -65,8 +68,18 @@ public class ScreenGame implements Screen {
                 gamePoints += 1;
                 tube.setPointReceived();
                 System.out.println(gamePoints);
+                isPointReceived = true;
             }
         }
+
+        if (isPointReceived) {
+            for (Tube tube: tubes){
+                tube.speedUp();
+            }
+        }
+
+
+
         if (isGameOver) {
             myGdxGame.setScreen(myGdxGame.screenRestart);
             if (isGameOver) { myGdxGame.screenRestart.gamePoints = gamePoints; myGdxGame.setScreen(myGdxGame.screenRestart); }
